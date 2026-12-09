@@ -1,0 +1,418 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+
+\title[Odd square sandpile identities]{Odd square sandpile identities from even ones by duplicating the central cross of the potential}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $e_n$ be the identity element of the sandpile group of the $n\times n$ square grid with wired boundary, and let $u_n$ be its integer potential, the unique integer function vanishing outside the grid with $\Delta u_n=e_n$. We prove that for every $c\ge1$ the potential $u_{2c+1}$ is obtained from $u_{2c}$ by duplicating its central row and its central column. Consequently $e_{2c+1}$ consists of the four quadrants of $e_{2c}$, unchanged, a height $0$ at the centre, and four arms whose heights are the second differences of $u_{2c}$ along its central row; the arm height at distance $c+1-x$ from the centre is $e_{2c}(x,c)-A_x$, where $A_x=u_{2c}(x,c-1)-u_{2c}(x,c)\in\{0,1,2\}$ is the normal difference of the potential across the seam. This proves a regularity observed numerically by Dhar, Ruelle, Sen and Verma. Combined with Kaiser's recent theorem for even sides, it shows that for every large odd $n$ the identity has height $2$ on a central square of side at least a fixed multiple of $n$, except for a central cross of height $1$ and a central height $0$. The local height and pattern frequencies of consecutive even and odd squares differ by $O(1/n)$ on every fixed convex subdomain. The arm heights are not always the neighbouring height minus one: at side $18$ this rule, proposed in Conjecture~4.1 of Dartois and Magnien, gives a recurrent configuration that differs from the identity by eight grains. Among even sides up to $30$ the rule fails exactly at $18$, $24$ and $28$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The identity element of the sandpile group of a finite graph is the unique recurrent configuration that is equivalent to the empty configuration under topplings. On the $n\times n$ square grid with wired boundary it has a conspicuous large-scale structure (see the figures in~\cite{HLMPPW08,LP17} and the tables in~\cite[Appendix~C]{DRSV95}), and understanding its scaling limit is listed as an open problem by Levine and Peres~\cite[Section~9, item~(3) and Figure~8]{LP17}. Holroyd, Levine, M\'esz\'aros, Peres, Propp and Wilson noted that ``most basic properties of this configuration, such as the existence of the large square in the center, remain unproved''~\cite[Section~2]{HLMPPW08}. Le Borgne and Rossin~\cite{LBR02} proved a decomposition of the identity on sufficiently elongated rectangles, and Melchionna~\cite{Mel22} proved that on discretized ellipses the fraction of the area covered by a biperiodic pattern in the identity tends to $1$ as the lattice spacing tends to $0$.
+
+Two regularities of the identity on squares were pointed out by Dhar, Ruelle, Sen and Verma, who credit Jean-Louis Ruelle~\cite[Section~7, (7.9)--(7.12)]{DRSV95}. First, on squares of even side there is a large central square of constant height.\footnote{The text of~\cite[Section~7]{DRSV95} says ``maximal height, equal to 3''; their tables in Appendix~C show height $2$.} Second, the identity on the $(2L+1)\times(2L+1)$ square ``appears to be related in a very simple way'' to that on the $2L\times 2L$ square: cutting the even identity into its four quadrants and pulling them apart by one lattice spacing leaves a cross, and with suitable heights on the cross and height $0$ at its centre one obtains the odd identity; the toppling arrays (minus the potentials) have the same cross structure~\cite[(7.12)]{DRSV95}. Both properties are stated there as observations. Moore and Nilsson repeat them as the only known regularities of the identity~\cite[section `Recurrence and the identity']{MN99}, and Dartois and Magnien conjectured a rule for the heights on the cross~\cite[Conjecture~4.1]{DM03}. Caracciolo, Paoletti and Sportiello gave a recursive explicit description of the identity on squares of the directed pseudo-Manhattan lattice and proved the odd/even cross relation there~\cite[Theorems~1 and~2]{CPS08}; for the ordinary square lattice they describe the relation as proven in~\cite[Section~7]{DRSV95}, which contains no proof.
+
+The first regularity was recently proved by Kaiser for even sides~\cite[Theorem~1.1]{Kai26}: there are $\kappa\in(0,1)$ and $m_0$ such that for $m\ge m_0$ the identity of the $2m\times 2m$ square has height $2$ on the concentric square of side $2\lfloor \kappa m\rfloor$. Kaiser lists squares of odd side as a direction for further work~\cite[Section~7]{Kai26}. In this paper we prove the second regularity and deduce the odd case of the first.
+
+\subsection*{Notation}
+For $n\ge1$ let $\Lam_n=\{1,\dots,n\}^2\subset\Z^2$, with the nearest-neighbour adjacency $z\sim w$ of $\Z^2$; every site outside $\Lam_n$ acts as the sink. For $f\colon\Z^2\to\Z$ let $\Delta f(z)=\sum_{w\sim z}(f(w)-f(z))$. Let $e_n$ be the identity of the sandpile group of $\Lam_n$ and $u_n$ its potential, the unique integer function on $\Z^2$ with $u_n=0$ off $\Lam_n$ and $\Delta u_n=e_n$ on $\Lam_n$ (Section~\ref{sec:prelim}); $-u_n$ is the number of topplings at each site when $e_n+e_n$ is stabilized (indeed the stabilization of $e_n+e_n$ is recurrent and equivalent to $e_n$, hence equals $e_n$, and its odometer $v$ satisfies $\Delta v=-e_n$; see Lemma~\ref{lem:potential}).
+
+\begin{theorem}\label{thm:main}
+Let $c\ge1$ and define $\pi\colon\Z\to\Z$ by $\pi(i)=i$ for $i\le c$, $\pi(c+1)=c$ and $\pi(i)=i-1$ for $i\ge c+2$. Then
+\begin{equation}\label{eq:dup}
+u_{2c+1}(i,j)=u_{2c}(\pi(i),\pi(j))\qquad\text{for all }(i,j)\in\Z^2.
+\end{equation}
+For $1\le x\le c$ put
+\[
+A_x=u_{2c}(x,c-1)-u_{2c}(x,c),\qquad b_x=u_{2c}(x-1,c)+u_{2c}(x+1,c)-2u_{2c}(x,c).
+\]
+Then $A_x\in\{0,1,2\}$, $b_x=e_{2c}(x,c)-A_x\in\{0,1,2,3\}$, and
+\begin{enumerate}
+\item[(a)] $e_{2c+1}(i,j)=e_{2c}(\pi(i),\pi(j))$ whenever $i\ne c+1$ and $j\ne c+1$;
+\item[(b)] $e_{2c+1}(c+1,c+1)=0$;
+\item[(c)] for $1\le x\le c$, the four sites $(x,c+1)$, $(2c+2-x,c+1)$, $(c+1,x)$ and $(c+1,2c+2-x)$, at distance $c+1-x$ from the centre, have height $b_x$ in $e_{2c+1}$.
+\end{enumerate}
+\end{theorem}
+
+Thus the four quadrants of $e_{2c}$ reappear unchanged in $e_{2c+1}$, separated by a cross whose heights are read off from the even potential. The heights $b_x$ are the second differences of $u_{2c}$ along its central row; the word $(b_1,\dots,b_{2c})$ passes the burning test on the path $\{1,\dots,2c\}$ with both ends joined to the sink (Lemma~\ref{lem:projection}).
+
+Dhar, Ruelle, Sen and Verma also remark that the branches of the cross ``have a simple structure''~\cite[Section~7]{DRSV95}. Theorem~\ref{thm:main} expresses the branches through $A_x$ but does not prove any simple structure; the simplest candidate, the rule of Dartois and Magnien, fails (Proposition~\ref{prop:dm}).
+
+\begin{corollary}\label{cor:odd}
+Let $T(k)=k(k+1)/2$. For $m\ge1$ let $\rho_m$ be the largest $r\in\{0,\dots,m\}$ such that $u_{2m}(x,y)-T(x-m-1)-T(y-m-1)$ is constant on $\{m+1-r,\dots,m+r\}^2$, and write $\hat e_m(i,j)=e_{2m+1}(i+m+1,j+m+1)$ for $|i|,|j|\le m$. Then for every $m\ge1$ and all $|i|,|j|\le\rho_m-1$,
+\[
+\hat e_m(i,j)=\begin{cases}2,& i\ne0\text{ and }j\ne0,\\ 1,& \text{exactly one of $i,j$ is }0,\\ 0,& i=j=0.\end{cases}
+\]
+There are $\kappa\in(0,1)$ and $m_0$ such that $\rho_m-1\ge\lfloor\kappa m\rfloor$ for all $m\ge m_0$; this follows from~\cite[Corollary~3.6 and Section~6]{Kai26} (see the proof), not from the statement of~\cite[Theorem~1.1]{Kai26} alone. In particular, for every $m\ge m_0$ the identity of the $(2m+1)\times(2m+1)$ square has height $2$ on the concentric square of side $2\lfloor\kappa m\rfloor+1$, except on its two central lines, which have height $1$, and at its centre, which has height $0$.
+\end{corollary}
+
+\begin{corollary}\label{cor:freq}
+(i) For $j\in\{0,1,2,3\}$ let $N_j(n)=\#\{z\in\Lam_n:e_n(z)=j\}$. Then for every $c\ge1$,
+\[
+N_j(2c+1)=N_j(2c)+4\,\#\{1\le x\le c: b_x=j\}+\mathbf 1_{\{j=0\}}.
+\]
+(ii) Let $B\subset[0,1]^2$ be compact and convex with nonempty interior, let $W\subset\Z^2$ be finite and $\xi\colon W\to\{0,1,2,3\}$. For $n\ge1$ let $Z_n=\{z\in\Lam_n: z/(n+1)\in B\}$ and let $F_n$ be the fraction of $z\in Z_n$ with $z+W\subset\Lam_n$ and $e_n(z+w)=\xi(w)$ for all $w\in W$ (with $F_n=0$ if $Z_n=\emptyset$). There is $C=C(B,W)$ with $|F_{2c+1}-F_{2c}|\le C/c$ for all $c\ge1$.
+\end{corollary}
+
+In particular the even and odd subsequences have the same subsequential limits of all local height and pattern frequencies on fixed convex sets, so convergence of these frequencies along even sides implies convergence along all sides.
+
+Dartois and Magnien observed that the height of an arm site in the $(2p+1)\times(2p+1)$ identity seemed to be that of the neighbouring old seam site minus one, and conjectured more generally that inserting $l$ columns and $l'$ rows with this rule, and $0$ on the central $l\times l'$ block, always gives a configuration equivalent to the identity~\cite[Conjecture~4.1 and the paragraph before it]{DM03}. Write $\eta_p$ for their configuration on $\Lam_{2p+1}$ with $l=l'=1$: it agrees with $e_{2p}(\pi(i),\pi(j))$ off the cross, is $0$ at the centre, and has height $e_{2p}(x,p)-1$ at the four arm sites at distance $p+1-x$ from the centre. Theorem~\ref{thm:main} reduces the question to the numbers $A_x$.
+
+\begin{proposition}\label{prop:dm}
+Let $p\ge1$ and let $A_x$ be as in Theorem~\ref{thm:main} with $c=p$. Then $\eta_p$ and $e_{2p+1}$ agree off the arms, and at the four arm sites at distance $p+1-x$ from the centre $e_{2p+1}-\eta_p=1-A_x$. In particular $\eta_p=e_{2p+1}$ if and only if $A_x=1$ for $1\le x\le p$. For $p=9$ one has $(A_1,\dots,A_9)=(0,0,1,1,1,1,1,1,1)$; the configuration $\eta_9$ is recurrent and has one grain fewer than $e_{19}$ at each of the eight sites $(1,10)$, $(2,10)$, $(18,10)$, $(19,10)$, $(10,1)$, $(10,2)$, $(10,18)$, $(10,19)$. Hence $\eta_9$ is not equivalent to the identity, and Conjecture~4.1 of~\cite{DM03} fails for $p=9$, $l=l'=1$. (Computer-assisted.) For $1\le p\le15$, $A_x=1$ for all $x$ except when $p\in\{9,12,14\}$; for these three values $\eta_p$ is recurrent and not equivalent to $e_{2p+1}$.
+\end{proposition}
+
+The case $p=9$ also contradicts the experimental observation reported in~\cite[p.~99]{DM03} that for $l,l'\le1$ the recurrent configurations obtained by the construction are exactly the identity.
+
+\subsection*{What is new}
+Theorem~\ref{thm:main} proves, for the ordinary square lattice with wired boundary, both duplication properties observed in~\cite[Section~7]{DRSV95}: the potential version~\eqref{eq:dup} and the height version (a)--(c). An odd/even cross relation had been proved for the directed pseudo-Manhattan lattice~\cite[Theorem~2]{CPS08}, where its proof rests on the explicit recursive description of the even identity~\cite[Theorem~1]{CPS08}, which has no counterpart on the ordinary square lattice. That the arm heights are the tangential second differences of the even potential is implicit in the remark after~\cite[(7.12)]{DRSV95}, conditional on the observed cross property of the toppling array; Theorem~\ref{thm:main} proves it. The bounds $0\le A_x\le2$ and the path burning property of the arm word (Lemma~\ref{lem:projection}) are new. Corollary~\ref{cor:odd} extends Kaiser's even-side theorem~\cite[Theorem~1.1]{Kai26} to odd sides, which is the case left open in~\cite[Section~7]{Kai26}; its content beyond~\cite{Kai26} is Theorem~\ref{thm:main}. Corollary~\ref{cor:freq} reduces questions about local statistics of square identities to even sides. Proposition~\ref{prop:dm} disproves Conjecture~4.1 of~\cite{DM03}. The proofs use the burning criterion of Dhar~\cite{Dha90} and Majumdar and Dhar~\cite{MD92} and Kaiser's comparison principle~\cite[Lemma~2.1]{Kai26}, and like Kaiser's proof they subtract a quadratic polynomial from the potential and compare translates.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} collects the facts on recurrence that we use. Section~\ref{sec:even} proves monotonicity properties of the even potential, and Section~\ref{sec:proj} proves the path burning property of the arm word. Section~\ref{sec:proof} proves Theorem~\ref{thm:main}, Section~\ref{sec:cor} the corollaries, and Section~\ref{sec:dm} Proposition~\ref{prop:dm}.
+
+\section{Recurrence, burning and the comparison principle}\label{sec:prelim}
+
+A configuration on $\Lam_n$ is a function $\eta\colon\Lam_n\to\Z$; it is stable if $0\le\eta\le3$. Toppling a site $z$ replaces $\eta$ by $\eta+\Delta\mathbf 1_z$ (restricted to $\Lam_n$), so two configurations are equivalent if their difference is $\Delta v$ on $\Lam_n$ for an integer $v$ vanishing off $\Lam_n$. For a finite $V\subset\Z^2$, $\eta\colon V\to\Z$ and a nonempty $F\subset V$, write $\deg_F(z)=\#\{w\in F:w\sim z\}$; we say that $F$ is a forbidden subconfiguration (FSC) of $\eta$ if $\eta(z)<\deg_F(z)$ for all $z\in F$.
+
+We use two standard facts. (F1) Every equivalence class contains exactly one recurrent configuration~\cite{Dha90}, \cite[Lemmas~2.13 and~2.15]{HLMPPW08}. (F2) A stable configuration on $\Lam_n$ is recurrent if and only if it has no FSC~\cite{Dha90,MD92}, \cite[Section~4.1]{Jar18}. The identity $e_n$ is the recurrent configuration equivalent to $0$.
+
+\begin{lemma}[burning orders]\label{lem:order}
+Let $V\subset\Z^2$ be finite and $\eta\colon V\to\Z$. Then $\eta$ has no FSC if and only if $V$ has an enumeration $z_1,\dots,z_N$ with $\eta(z_k)\ge\#\{l>k: z_l\sim z_k\}$ for every $k$. If $\eta$ has no FSC, define $U_0=V$ and recursively $U_t=U_{t-1}\setminus\{z\in U_{t-1}:\eta(z)\ge\deg_{U_{t-1}}(z)\}$; then $U_T=\emptyset$ for some $T$.
+\end{lemma}
+
+\begin{proof}
+If such an enumeration exists and $F$ is nonempty, let $z_k$ be the element of $F$ with the smallest index; all its neighbours in $F$ come later, so $\eta(z_k)\ge\deg_F(z_k)$ and $F$ is not an FSC. Conversely, if $\eta$ has no FSC then each nonempty $U_{t-1}$ contains a site with $\eta(z)\ge\deg_{U_{t-1}}(z)$, so the sets $U_t$ strictly decrease until they are empty. Listing $V\setminus U_1$, then $U_1\setminus U_2$, and so on, each set in any order, gives an enumeration as required, since the neighbours of $z\in U_{t-1}\setminus U_t$ listed after $z$ lie in $U_{t-1}$.
+\end{proof}
+
+This is Dhar's burning algorithm~\cite{Dha90}; for $z\in V$ we call the $t$ with $z\in U_{t-1}\setminus U_t$ the burning time of $z$.
+
+\begin{lemma}\label{lem:potential}
+For every $n\ge1$ there is a unique integer function $u_n$ on $\Z^2$ with $u_n=0$ off $\Lam_n$ and $\Delta u_n=e_n$ on $\Lam_n$. If $g$ is an isometry of $\Z^2$ with $g(\Lam_n)=\Lam_n$, then $e_n\circ g=e_n$ and $u_n\circ g=u_n$. Moreover, $-u_n(z)$ is the number of topplings at $z$ when $e_n+e_n$ is stabilized.
+\end{lemma}
+
+\begin{proof}
+Existence holds because $e_n$ is equivalent to $0$. If $v$ vanishes off $\Lam_n$ and $\Delta v=0$ on $\Lam_n$, the maximum principle gives $v=0$, which proves uniqueness. The configuration $e_n\circ g$ is stable, has no FSC (since $g$ maps sets to sets with the same degrees), and equals $\Delta(u_n\circ g)$, so it is recurrent and equivalent to $0$; by (F1) it equals $e_n$, and then $u_n\circ g=u_n$ by uniqueness.
+
+For the last claim we first show that toppling an unstable site preserves the absence of FSCs. Let $\eta$ have no FSC, let $\eta(z)\ge4$, let $\eta'=\eta+\Delta\mathbf 1_z$ on $\Lam_n$, and let $F\subset\Lam_n$ be nonempty. If $F=\{z\}$, then $\eta'(z)=\eta(z)-4\ge0=\deg_F(z)$. Otherwise $F'=F\setminus\{z\}$ is nonempty and is not an FSC of $\eta$, so some $w\in F'$ has $\eta(w)\ge\deg_{F'}(w)$; since $w\ne z$, $\eta'(w)=\eta(w)+\mathbf 1_{\{w\sim z\}}\ge\deg_{F'}(w)+\mathbf 1_{\{w\sim z,\,z\in F\}}=\deg_F(w)$. In both cases $F$ is not an FSC of $\eta'$. Now $e_n+e_n\ge e_n$ has no FSC, since $e_n$ has none and heights only increased. Every site of $\Lam_n$ is joined to the sink, so stabilizing $e_n+e_n$ takes finitely many topplings; let $v(z)$ be the number of topplings at $z$, with $v=0$ off $\Lam_n$, and let $\sigma=2e_n+\Delta v$ be the result. By the first step $\sigma$ has no FSC, so it is recurrent by (F2); it is equivalent to $2e_n$, hence to $0$, so $\sigma=e_n$ by (F1). Thus $\Delta(-v)=e_n$ on $\Lam_n$, and $-v=u_n$ by uniqueness.
+\end{proof}
+
+The following comparison principle is Lemma~2.1 of~\cite{Kai26}. There it is stated for recurrent $\Delta f$; the proof uses only the absence of FSCs, and we repeat it. For finite $D\subset\Z^2$ let $\partial D=\{w\notin D: w\sim z\text{ for some }z\in D\}$.
+
+\begin{lemma}[comparison principle]\label{lem:comp}
+Let $D\subset\Z^2$ be finite and $f,g\colon D\cup\partial D\to\Z$. Suppose that the configuration $\Delta f|_D$ has no FSC, that $\Delta g\le3$ on $D$, and that $f\le g$ on $\partial D$. Then $f\le g$ on $D$.
+\end{lemma}
+
+\begin{proof}
+Suppose $M=\max_D(f-g)>0$ and let $F=\{z\in D: f(z)-g(z)=M\}$. Since $f-g$ is integer valued and at most $0$ on $\partial D$, $f(w)-g(w)\le M-1$ for $w\in(D\cup\partial D)\setminus F$. Hence for $z\in F$, $\Delta f(z)-\Delta g(z)=\sum_{w\sim z}(f(w)-g(w)-M)\le-(4-\deg_F(z))$, and $\Delta f(z)\le\deg_F(z)-1$. Thus $F$ is an FSC of $\Delta f|_D$, a contradiction.
+\end{proof}
+
+\section{The even potential}\label{sec:even}
+
+Throughout Sections~\ref{sec:even}--\ref{sec:proof} fix $c\ge1$ and write $n=2c$, $L=2c+1$, $u=u_{2c}$ and $e=e_{2c}$. By Lemma~\ref{lem:potential},
+\begin{equation}\label{eq:sym}
+u(x,y)=u(L-x,y)=u(x,L-y)=u(y,x)\qquad\text{for all }(x,y)\in\Z^2.
+\end{equation}
+Let $q(y)=y(y-L)$ and, for $0\le x,y\le L$, $d(x,y)=u(x,y)-q(y)$. Since $q(0)=q(L)=0$, we have $d(x,0)=d(x,L)=0$ and $d(0,y)=d(L,y)=y(L-y)$. The vertical second difference of $q$ is $2$, so
+\begin{equation}\label{eq:dlap}
+\Delta d=e-2\quad\text{on }\Lam_n,\qquad d(x,y)=d(x,L-y)=d(L-x,y).
+\end{equation}
+For $0\le x\le L$ put $M_x=d(x,c)$, and for $1\le x\le n$ define $A_x$ and $b_x$ by the formulas of Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:mono}
+\begin{enumerate}
+\item[(a)] $u\le0$ on $\Z^2$.
+\item[(b)] $d\ge0$ on $\Lam_n$.
+\item[(c)] $u(x,y+1)\le u(x,y)$ for $1\le x\le n$ and $0\le y\le c-1$.
+\item[(d)] $d(x,y)\le d(x,y+1)$ for $0\le x\le L$ and $0\le y\le c-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:comp} with $D=\Lam_n$, $f=u$ and $g=0$; $\Delta u|_D=e$ has no FSC by (F2).
+
+(b) Let $\hat q(x,y)=q(y)$ on $\Lam_n$ and $\hat q=0$ off $\Lam_n$. At $(x,y)\in\Lam_n$ the vertical part of $\Delta\hat q$ is $2$, because $\hat q$ vanishes at $y=0$ and $y=L$ as $q$ does, and each horizontal neighbour contributes $0$ if it lies in $\Lam_n$ and $-q(y)=y(L-y)>0$ otherwise. So $\Delta\hat q\ge2$ on $\Lam_n$. If $F\subset\Lam_n$ is nonempty, a site $z\in F$ maximizing $x+y$ has $\deg_F(z)\le2\le\Delta\hat q(z)$, so $\Delta\hat q|_{\Lam_n}$ has no FSC. Lemma~\ref{lem:comp} with $f=\hat q$, $g=u$ gives $\hat q\le u$, that is, $d\ge0$.
+
+(c) For $y=0$ this is (a). For $c\ge2$ let $D=\{1,\dots,n\}\times\{1,\dots,c-1\}$, $f(x,y)=u(x,y+1)$ and $g=u$. On $D$, $\Delta f(x,y)=e(x,y+1)$; an FSC $F\subset D$ of this configuration would make $F+(0,1)\subset\Lam_n$ an FSC of $e$, so there is none. On $\partial D$: $f(x,0)=u(x,1)\le0=g(x,0)$ by (a); $f(x,c)=u(x,c+1)=u(x,c)=g(x,c)$ by~\eqref{eq:sym}; and $f=g=0$ at $x\in\{0,L\}$. Lemma~\ref{lem:comp} gives the claim.
+
+(d) For $x\in\{0,L\}$ the claim holds since $y(L-y)$ increases for $y\le c$, and for $y=0$ it is (b). For $c\ge2$, $1\le x\le n$ and $1\le y\le c-1$, the inequality reads $u(x,y)\le g(x,y)$ with $g(x,y)=u(x,y+1)+L-1-2y$, since $q(y+1)-q(y)=2y+1-L$. With $D$ as in (c), $f=u$ and this $g$: the linear term has Laplacian $0$, so $\Delta g(x,y)=e(x,y+1)\le3$ on $D$. On $\partial D$: $g(x,0)=u(x,1)-q(1)=d(x,1)\ge0=u(x,0)$ by (b); $g(x,c)=u(x,c+1)=u(x,c)$ by~\eqref{eq:sym}, because $L-1-2c=0$; and for $x\in\{0,L\}$, $g(x,y)=2(c-y)>0=u(x,y)$. Lemma~\ref{lem:comp} gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:AM}
+For $1\le x\le n$: $0\le A_x\le2$; $e(x,c)=A_x+b_x$; and $b_x=M_{x-1}+M_{x+1}-2M_x$. For $0\le x\le L$: $M_x=\max_{1\le y\le n}d(x,y)$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:mono}(c) with $y=c-1$ gives $A_x\ge0$. Since $q(c-1)-q(c)=2$, $A_x=2-(d(x,c)-d(x,c-1))\le2$ by Lemma~\ref{lem:mono}(d). By~\eqref{eq:sym}, $u(x,c+1)=u(x,c)$, so the vertical second difference of $u$ at $(x,c)$ is $A_x$ and $e(x,c)=b_x+A_x$. For $0\le x\le L$ we have $u(x,c)=M_x+q(c)$ (at $x\in\{0,L\}$ both sides vanish), which gives the formula for $b_x$. The last claim follows from Lemma~\ref{lem:mono}(d) and $d(x,y)=d(x,L-y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Mpos}
+$M_x\ge M_c\ge1$ for $1\le x\le n$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:sym} and Lemma~\ref{lem:mono}(c), $u(x+1,y)=u(y,x+1)\le u(y,x)=u(x,y)$ for $0\le x\le c-1$, so $M_x=u(x,c)-q(c)$ is nonincreasing for $0\le x\le c$; since $M_{L-x}=M_x$, its minimum over $1\le x\le n$ is $M_c$, and $M_c\ge0$ by Lemma~\ref{lem:mono}(b). Suppose $M_c=0$. By Corollary~\ref{cor:AM} and Lemma~\ref{lem:mono}(b), $d(c,y)=0$, that is, $u(c,y)=q(y)$, for $1\le y\le n$; this also holds for $y=0$. By~\eqref{eq:sym}, $u(c-1,c)=u(c,c-1)=q(c-1)$ and $u(c+1,c)=u(c,c+1)=u(c,c)=q(c)$. Hence $e(c,c)=2(q(c-1)-q(c))=4$, contradicting stability.
+\end{proof}
+
+\section{The projection lemma}\label{sec:proj}
+
+For $J\subset\{1,\dots,n\}$ and $x\in\{1,\dots,n\}$ let $\deg_J(x)=\#\{x'\in J:|x'-x|=1\}$, the degree in the path on $\{1,\dots,n\}$.
+
+\begin{lemma}\label{lem:projection}
+For every nonempty $J\subset\{1,\dots,n\}$ there is $x\in J$ with $b_x\ge\deg_J(x)$. In particular $0\le b_x\le3$ for $1\le x\le n$, and $b_{L-x}=b_x$.
+\end{lemma}
+
+\begin{proof}
+Let $V=\{(x,y): x\in J,\ 1\le y\le n,\ d(x,y)=M_x\}$, the set of sites in the columns of $J$ at which $d$ attains its column maximum; $V$ meets every column of $J$ by Corollary~\ref{cor:AM}. By (F2) there is $z=(x,y)\in V$ with $e(z)\ge\deg_V(z)$. Let $v$ and $h$ be the numbers of vertical and horizontal neighbours of $z$ in $V$. A vertical neighbour of $z$ in $\Lam_n$ but not in $V$ has $d\le M_x-1$, by Corollary~\ref{cor:AM} and integrality, and a vertical neighbour outside $\Lam_n$ has $d=0\le M_x-1$ by Lemma~\ref{lem:Mpos}. So the vertical second difference of $d$ at $z$ is at most $-(2-v)$. A horizontal neighbour $(x',y)$, $x'=x\pm1$, has $d(x',y)\le M_{x'}$ (for $x'\in\{0,L\}$ because $M_{x'}=c(c+1)$ is the maximum of $y(L-y)$), and $d(x',y)\le M_{x'}-1$ if $x'\in J$ and $(x',y)\notin V$. So the horizontal second difference is at most $M_{x-1}+M_{x+1}-2M_x-(\deg_J(x)-h)$. By~\eqref{eq:dlap} and Corollary~\ref{cor:AM},
+\[
+\deg_V(z)\le e(z)=2+\Delta d(z)\le 2-(2-v)+b_x-(\deg_J(x)-h)=\deg_V(z)+b_x-\deg_J(x),
+\]
+so $b_x\ge\deg_J(x)$. Taking $J=\{x\}$ gives $b_x\ge0$; and $b_x=e(x,c)-A_x\le3$ by Corollary~\ref{cor:AM}. The symmetry follows from~\eqref{eq:sym}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $\tilde u(i,j)=u(\pi(i),\pi(j))$ for $(i,j)\in\Z^2$. Since $\pi$ maps $\{1,\dots,L\}$ onto $\{1,\dots,n\}$ and the complement of $\{1,\dots,L\}$ into the complement of $\{1,\dots,n\}$, $\tilde u$ vanishes off $\Lam_L$. Let $\tilde e=\Delta\tilde u$ on $\Lam_L$; it is equivalent to $0$. Write $X=\{(i,j)\in\Lam_L: i=c+1\text{ or }j=c+1\}$ for the cross and $o=(c+1,c+1)$ for its centre. Let $\psi(x,y)=(x+\mathbf 1_{\{x>c\}},\,y+\mathbf 1_{\{y>c\}})$; it maps $\Z^2$ bijectively onto the sites with no coordinate equal to $c+1$, maps $\Lam_n$ onto $\Lam_L\setminus X$, and $\pi\circ\psi$ is the identity in each coordinate.
+
+\begin{lemma}\label{lem:lap}
+$\tilde e(\psi(z))=e(z)$ for $z\in\Lam_n$; $\tilde e(o)=0$; and for $1\le x\le c$ the sites $(x,c+1)$, $(L+1-x,c+1)$, $(c+1,x)$, $(c+1,L+1-x)$ have $\tilde e=b_x$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in\Lam_n$ and let $\eps$ be a unit vector. If $\psi(z)+\eps\notin X$ then $\psi(z)+\eps=\psi(z+\eps)$ and $\tilde u(\psi(z)+\eps)=u(z+\eps)$. Otherwise $z$ and $z+\eps$ lie on the two sides of the central line $x=c+\tfrac12$ or $y=c+\tfrac12$, so $z+\eps$ is the mirror image of $z$ in that line; then $\tilde u(\psi(z)+\eps)$ equals $u$ at the point obtained from $\psi(z)+\eps$ by applying $\pi$ to each coordinate, which is $z$ itself or its mirror image, and by~\eqref{eq:sym} this is $u(z)=u(z+\eps)$. In both cases $\tilde u(\psi(z)+\eps)=u(z+\eps)$, and $\tilde u(\psi(z))=u(z)$, so $\tilde e(\psi(z))=e(z)$. All four neighbours of $o$ have $\tilde u=u(c,c)=\tilde u(o)$ by~\eqref{eq:sym}, so $\tilde e(o)=0$. At $(x,c+1)$ with $1\le x\le c$, both vertical neighbours have $\tilde u=u(x,c)=\tilde u(x,c+1)$ by~\eqref{eq:sym}, and the horizontal neighbours have $\tilde u=u(x-1,c)$ and $\tilde u=u(\pi(x+1),c)=u(x+1,c)$ (for $x=c$ by~\eqref{eq:sym}); so $\tilde e(x,c+1)=b_x$. The other three arms follow in the same way, or from the symmetries of $\tilde u$ inherited from~\eqref{eq:sym}.
+\end{proof}
+
+\begin{lemma}\label{lem:cross}
+The restriction $\tilde e|_X$ has no FSC.
+\end{lemma}
+
+\begin{proof}
+Each of the four arms $X\setminus\{o\}$ is a path of $c$ sites, which we index by $1,\dots,c$ from the outer end to the site next to $o$; by Lemma~\ref{lem:lap} the site with index $x$ has height $b_x$, and in $X$ it is adjacent to the sites with indices $x\pm1$ on the same arm and, if $x=c$, to $o$. Let $F\subset X$ be an FSC. If $o\notin F$, pick an arm meeting $F$ and let $J\subset\{1,\dots,c\}$ be the indices of $F$ on it. Then $\deg_F$ at the site with index $x\in J$ equals $\deg_J(x)$, so $b_x<\deg_J(x)$ for all $x\in J$, contradicting Lemma~\ref{lem:projection}. If $o\in F$, then $0=\tilde e(o)<\deg_F(o)$, so some arm has its site of index $c$ in $F$; let $J\ni c$ be the indices of $F$ on that arm and $J'=J\cup\{L-x:x\in J\}\subset\{1,\dots,n\}$. For $x\in J$ we have $\deg_{J'}(x)=\deg_J(x)+\mathbf 1_{\{x=c\}}$, which is $\deg_F$ at the site with index $x$. Hence $b_x<\deg_{J'}(x)$ for $x\in J$, and by the symmetries $b_{L-x}=b_x$ and $\deg_{J'}(L-x)=\deg_{J'}(x)$ also for $x\in J'\setminus J$. This contradicts Lemma~\ref{lem:projection}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Stability.} By Lemma~\ref{lem:lap}, $\tilde e$ takes the values of $e$ off $X$, the value $0$ at $o$, and the values $b_x\in\{0,\dots,3\}$ (Lemma~\ref{lem:projection}) on the arms. So $\tilde e$ is stable.
+
+\emph{Recurrence.} By (F2) and Lemma~\ref{lem:order} the sets $U_t$ defined from $e$ on $\Lam_n$ become empty; let $t(z)$ be the burning time of $z\in\Lam_n$. Since $e$ is invariant under the symmetries of $\Lam_n$, so is $t$. Enumerate $\Lam_L$ as follows: first the sites $\psi(z)$, $z\in\Lam_n$, in order of nondecreasing $t(z)$, then the sites of $X$ in an order given by Lemmas~\ref{lem:cross} and~\ref{lem:order}. Let $z\in\Lam_n$ with $t(z)=t$. By the proof of Lemma~\ref{lem:lap}, each neighbour of $\psi(z)$ in $\Lam_L$ is either $\psi(w)$ for a neighbour $w\in\Lam_n$ of $z$, or a site of $X$; in the second case the corresponding neighbour $w=z+\eps$ of $z$ is the mirror image of $z$, so $t(w)=t$. The neighbours of $\psi(z)$ listed after it are therefore among the $\psi(w)$ and the cross sites for which $w\sim z$ and $t(w)\ge t$, that is, $w\in U_{t-1}$. Their number is at most $\deg_{U_{t-1}}(z)\le e(z)=\tilde e(\psi(z))$, the middle inequality being the burning rule at time $t$. For the cross sites, all neighbours listed later lie in $X$, and the inequality holds by the choice of the order on $X$. By Lemma~\ref{lem:order}, $\tilde e$ has no FSC, so by (F2) it is recurrent.
+
+\emph{Conclusion.} The configuration $\tilde e$ is recurrent and equivalent to $0$, so $\tilde e=e_{2c+1}$ by (F1), and $\tilde u=u_{2c+1}$ by Lemma~\ref{lem:potential}. This is~\eqref{eq:dup}. Statements (a)--(c) are Lemma~\ref{lem:lap}, and the statements on $A_x$ and $b_x$ are Corollary~\ref{cor:AM} and Lemma~\ref{lem:projection}.
+\end{proof}
+
+\begin{remark}\label{rem:num}
+The program \texttt{code/parity\_check.c} computes $e_n$ as the stabilization of $6-(6)^\circ$, where $(6)^\circ$ is the stabilization of the constant configuration $6$ (the formula of~\cite[Section~2]{HLMPPW08} for the identity), and $u_n$ as minus the toppling count of $e_n+e_n$; it checks $\Delta u_n=e_n$ and recurrence by burning, which identify $e_n$ independently of the formula. For $1\le c\le100$ the program confirms~\eqref{eq:dup}, (a)--(c), $d\ge0$, $M_x=\max_yd(x,y)$, $M_x\ge M_c\ge1$, the conclusion of Lemma~\ref{lem:projection} for the full word $(b_1,\dots,b_n)$, and the counts of Corollary~\ref{cor:freq}(i) (output in \texttt{data/parity\_check\_c1\_60.txt} and \texttt{data/parity\_check\_c61\_100.txt}). In this range $A_x\in\{0,1\}$ and $b_x\in\{1,2\}$ for all $x$, and the $x$ with $A_x=0$ form an initial segment $\{1,\dots,k\}$; the value $A_x=2$ allowed by the theorem does not occur, and the arms contain no height $0$. Some $A_x$ equals $0$ for exactly $25$ of the $100$ sides $2c\le200$, namely $2c\in\{18$, $24$, $28$, $32$, $42$, $56$, $60$, $66$, $84$, $90$, $94$, $108$, $118$, $124$, $128$, $132$, $142$, $152$, $156$, $166$, $180$, $184$, $190$, $194$, $200\}$.
+\end{remark}
+
+\section{Proofs of the corollaries}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:odd}]
+Let $r=\rho_m$; there is nothing to prove if $r=0$. Use Kaiser's coordinates $i=x-m-1$, $j=y-m-1$ for the $2m\times 2m$ square, in which it becomes $\{-m,\dots,m-1\}^2$ and the central square of the definition of $\rho_m$ becomes $S_r=\{-r,\dots,r-1\}^2$. On $S_r$ the potential $u_{2m}$ equals $T(i)+T(j)$ plus a constant. Since the second difference of $T$ is $1$, every site of $\{-r+1,\dots,r-2\}^2$, all of whose neighbours lie in $S_r$, has $e_{2m}=2$. The central row $y=m$ of Theorem~\ref{thm:main} (with $c=m$) is $j=-1$, and for $x\le m$ with $i=x-m-1\in\{-r+1,\dots,-1\}$ the three points $i-1,i,i+1$ lie in $\{-r,\dots,r-1\}$, so $b_x=T(i-1)+T(i+1)-2T(i)=1$. Now apply Theorem~\ref{thm:main}. In the centred coordinates of $\hat e_m$, the map $\pi$ sends a coordinate $i'\ne0$ to $i'$ if $i'<0$ and to $i'-1$ if $i'>0$ (in Kaiser's coordinates), so a site with $0<|i'|,|j'|\le r-1$ corresponds to a site of $\{-r+1,\dots,r-2\}^2$ and has height $2$. An arm site at distance $t\in\{1,\dots,r-1\}$ from the centre has height $b_x$ with $x=m+1-t$, that is $i=-t$, so it has height $1$, and the centre has height $0$. For the last statement: Kaiser defines $h_m=u_{2m}-T(i)-T(j)$ and an index $r_m$, proves that $h_m$ is constant on $Q_{r_m}=S_{r_m}$~\cite[Corollary~3.6]{Kai26}, so that $\rho_m\ge r_m$, and proves that there are $\kappa\in(0,1)$ and $m_0$ with $r_m-1\ge\lfloor\kappa m\rfloor$ for all $m\ge m_0$~\cite[Section~6]{Kai26}, which is how his Theorem~1.1 is obtained.
+\end{proof}
+
+\begin{remark}\label{rem:sq}
+The program \texttt{code/central\_square.c} computes, for $1\le m\le100$, Kaiser's index $r_m$, the largest $k$ with $e_{2m}=2$ on $\{-k,\dots,k-1\}^2$, and the largest $k$ such that the conclusion of Corollary~\ref{cor:odd} holds on $\{|i|,|j|\le k\}$ (output in \texttt{data/central\_square\_m1\_100.txt}). Both largest $k$ equal $r_m-1$ for all $m\le100$ except $m\in\{1,3\}$, where they exceed it by one; $u_{2m}-T-T$ is constant on $S_{r_m}$ in every case; and $(r_m-1)/m$ equals $0.42$ at $m=100$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:freq}]
+(i) By Theorem~\ref{thm:main}, $e_{2c+1}$ restricted to $\Lam_L\setminus X$ is a rearrangement of $e_{2c}$, the centre has height $0$, and each value $b_x$ occurs at four arm sites.
+
+(ii) Write $n=2c$, $L=2c+1$, $R=\max_{w\in W}\max(|w_1|,|w_2|)$, and extend $\psi$ to $\Z^2$ as in Section~\ref{sec:proof}. We use the following count: for a compact convex $K\subset\mathbb R^2$ and $0\le s\le 3$, the number of lattice points within distance $s$ of $\partial K$ is at most $8\operatorname{per}(K)+16\pi$. Indeed the unit squares centred at these points are disjoint and lie in the set of points within distance $s+1\le4$ of $\partial K$, whose area is at most $2\cdot4\operatorname{per}(K)+16\pi$ by the Steiner formula for the outer part and the bound $4\operatorname{per}(K)$ for the inner part.
+
+Call $z\in\Lam_n$ good if both coordinates of $z$ differ from $c+\tfrac12$ by more than $R$ and either both or neither of $z/(n+1)$ and $\psi(z)/(L+1)$ lie in $B$; otherwise call it bad. For good $z$ we have $\psi(z+w)=\psi(z)+w$ for $w\in W$, so $z+W\subset\Lam_n$ if and only if $\psi(z)+W\subset\Lam_L$, and then $e_L(\psi(z)+w)=e_n(z+w)$ for all $w\in W$ by Theorem~\ref{thm:main}(a); moreover $z\in Z_n$ if and only if $\psi(z)\in Z_L$. At most $2(2R+2)n$ sites of $\Lam_n$ violate the first condition. Since $\psi(z)-z\in\{0,1\}^2$ and $|z|\le\sqrt2\,n$,
+\[
+\Big|\frac{\psi(z)}{L+1}-\frac{z}{n+1}\Big|\le\frac{\sqrt2}{n+2}+\frac{\sqrt2\,n}{(n+1)(n+2)}\le\frac{2\sqrt2}{n+1},
+\]
+so a site violating the second condition lies within distance $2\sqrt2$ of $\partial((n+1)B)$, and there are at most $8(n+1)\operatorname{per}(B)+16\pi$ of them. Let $\beta$ be the total number of bad sites; then $\beta\le C_1c$ with $C_1$ depending only on $B$ and $W$. Every site of $Z_L$ is either $\psi(z)$ with $z\in Z_n$ good, or $\psi(z)$ with $z$ bad, or one of the $4c+1$ sites of the cross. Hence the numbers of sites counted in the numerators of $F_n$ and $F_L$ differ by at most $\delta=\beta+4c+1$, and so do $\#Z_n$ and $\#Z_L$. Every unit square centred at a lattice point that meets $(L+1)B$ either has its centre in $Z_L$ or has its centre within distance $1$ of $\partial((L+1)B)$ (a lattice point of $(L+1)B$ outside $\Lam_L$ has a coordinate $0$ or $L+1$ and lies on $\partial((L+1)B)$, because $B\subset[0,1]^2$). So $\#Z_L\ge(L+1)^2|B|-8(L+1)\operatorname{per}(B)-16\pi\ge|B|c^2$ for $c\ge c_0(B)$. Enlarging $c_0$, we also have $|B|c^2>(C_1+5)c\ge\delta$ for $c\ge c_0$, where now $c_0=c_0(B,W)$; then $\#Z_n\ge\#Z_L-\delta\ge1$, so both $Z_n$ and $Z_L$ are nonempty. For such $c$, writing $F_n=a/A$ and $F_L=a'/A'$ with $A,A'\ge1$ and $a\le A$,
+\[
+|F_L-F_n|\le\frac{|a-a'|}{A'}+\frac aA\cdot\frac{|A-A'|}{A'}\le\frac{2\delta}{|B|c^2}\le\frac{2(C_1+5)}{|B|c},
+\]
+and for $c<c_0$ we use $|F_L-F_n|\le1\le c_0/c$, which also holds when $Z_n$ or $Z_L$ is empty, since then the corresponding fraction is $0$.
+\end{proof}
+
+\section{The conjecture of Dartois and Magnien}\label{sec:dm}
+
+Dartois and Magnien describe their construction by a figure and by four formulas~\cite[Conjecture~4.1 and Figure~7]{DM03}. We read it as follows: insert $l$ columns and $l'$ rows between the four $p\times p$ quadrants of the $2p\times2p$ identity, give each inserted site off the central block the height of the adjacent old seam site minus one, and give the central $l\times l'$ block height $0$. For $l=l'=1$ this is the rule stated in the sentence preceding the conjecture~\cite[p.~99]{DM03}: an arm site is ``2 if the square $(i,p)$ contains three grains, and its value is 1 if the neighboring square contains two grains''. (The printed formulas use strict inequalities $i<p$, which would leave the sites next to the seams undefined; we read them as $i\le p$.)
+
+\begin{proof}[Proof of Proposition~\ref{prop:dm}]
+By Theorem~\ref{thm:main}, $e_{2p+1}$ and $\eta_p$ agree off the cross and at the centre, and at an arm site corresponding to $x$ the identity has height $b_x=e_{2p}(x,p)-A_x$ while $\eta_p$ has $e_{2p}(x,p)-1$. This proves the first two assertions.
+
+For $p=9$, the potential $u_{18}$ is determined by the following values of $-u_{18}(x,y)$, $1\le y\le x\le9$ (row $x$ lists $y=1,\dots,x$), together with~\eqref{eq:sym}:
+\[
+\begin{array}{rrrrrrrrr}
+3\\
+6&11\\
+8&15&20\\
+10&18&24&29\\
+11&20&27&33&38\\
+12&22&30&36&42&46\\
+12&23&32&39&45&49&52\\
+13&24&33&41&47&51&54&56\\
+13&24&34&42&48&52&55&57&58
+\end{array}
+\]
+Its Laplacian $e_{18}$ is stable and recurrent (the burning algorithm removes $24$, $40$, $32$, $32$, $16$, $16$, $8$, $4$, $8$, $12$, $24$, $36$, $32$, $20$, $16$, $4$ sites in its successive rounds, $324$ in total), so it is the identity, by (F1) and (F2). From the table, $A_x=u(x,8)-u(x,9)=u(8,x)-u(9,x)$ gives $(A_1,\dots,A_9)=(0,0,1,1,1,1,1,1,1)$, the central row of $e_{18}$ is $(e(x,9))_{x=1}^{9}=(2,1,3,3,3,2,2,2,2)$, the arms of $e_{19}$ are $(b_x)=(2,1,2,2,2,1,1,1,1)$, and the arms of $\eta_9$ are $(1,0,2,2,2,1,1,1,1)$. Recurrence of $\eta_9$ follows as in the proof of Theorem~\ref{thm:main}: the old sites burn first, and on each arm, listed from the outer end, the sites $3,4,5$ (height $2$) burn, then site $1$ (height $1$, one unburnt neighbour), then site $2$ (height $0$, no unburnt neighbour), then sites $6,7,8,9$ in turn, and finally the centre. So $\eta_9$ and $e_{19}$ are distinct recurrent configurations, and by (F1) they are not equivalent.
+
+The non-equivalence also has a certificate that does not use recurrence. Over $\Z/41\Z$ let $X(0)=Y(0)=0$, $X(1)=Y(1)=1$, $X(k+1)=9X(k)-X(k-1)$ and $Y(k+1)=-5Y(k)-Y(k-1)$. Then
+$(X(k))_{k=0}^{10}=(0,1,9,39,14,5,31,28,16,34,3)$ and $(Y(k))_{k=0}^{10}=(0,1,36,24,8,18,25,21,34,14,19)$, $X(11)=X(9)$ and $Y(11)=Y(9)$, so $X$ and $Y$ are symmetric about $10$ and vanish at $0$ and $20$. Let $H(x,y)=X(x)Y(y)$ for $(x,y)\in\Lam_{19}$ and $H=0$ elsewhere. Since $X$ and $Y$ vanish at $0$ and $20$, and their second differences are $7X$ and $-7Y$, we get $\Delta H\equiv(7-7)H=0$ on $\Lam_{19}$. By summation by parts, $\sum H\,\Delta v=\sum v\,\Delta H\equiv0\pmod{41}$ for every integer $v$ vanishing off $\Lam_{19}$, so $\sum H\eta$ modulo $41$ is constant on equivalence classes and vanishes on the class of $0$. The difference $e_{19}-\eta_9$ is the indicator of the eight sites listed in the proposition, and
+\begin{align*}
+\sum H\,(e_{19}-\eta_9)&=2\,Y(10)\big(X(1)+X(2)\big)+2\,X(10)\big(Y(1)+Y(2)\big)\\
+&=380+222=602\equiv28\not\equiv0\pmod{41}.
+\end{align*}
+
+For the last assertion, the computation of $A_x$ for $1\le p\le15$ and the burning test of $\eta_9$, $\eta_{12}$ and $\eta_{14}$ are carried out by the program of Remark~\ref{rem:dm}. For $p\in\{9,12,14\}$, $(A_x)$ consists of $2$, $3$, $3$ zeros, respectively, followed by ones, and $\eta_p$ is recurrent and different from $e_{2p+1}$, hence not equivalent to it by (F1).
+\end{proof}
+
+\begin{remark}\label{rem:dm}
+The script \texttt{code/dm\_certificate.py} (Python standard library) recomputes $e_{2p}$, $e_{2p+1}$, $u_{2p}$ and $\eta_p$ for $1\le p\le15$ independently of the C programs, lists $(A_x)$, the defect sites, the burning test of $\eta_p$ and the modulo-$41$ pairing for $p=9$, and prints the table above (output in \texttt{data/dm\_certificate.txt}). As a third certificate it solves $\Delta z=e_{2p+1}-\eta_p$ exactly over $\mathbb Q$; by the invertibility of $\Delta$, $\eta_p$ is equivalent to $e_{2p+1}$ if and only if $z$ is integer valued. For $p=9$ it gives $z(1,10)=-10351025388541005/18481492511910149$.
+\end{remark}
+
+\begin{remark}\label{rem:widths}
+If $A_x=1$ for $1\le x\le p$, then for all $l,l'\ge0$ the potential obtained from $u_{2p}$ by repeating its row $p$ $l'$ times and its column $p$ $l$ times has Laplacian equal to the configuration of~\cite[Conjecture~4.1]{DM03}, which is therefore equivalent to $0$.
+
+Indeed, write $u=u_{2p}$, $e=e_{2p}$, $L=2p+1$, and for $k\ge0$ let $\pi_k(i)=i$ for $i\le p$, $\pi_k(i)=p$ for $p<i\le p+k$ and $\pi_k(i)=i-k$ for $i>p+k$, so that $\pi_1=\pi$ (with $c=p$). Let $\tilde u(i,j)=u(\pi_l(i),\pi_{l'}(j))$. Since $\pi_k$ maps $\{1,\dots,2p+k\}$ onto $\{1,\dots,2p\}$ and its complement into the complement of $\{1,\dots,2p\}$, $\tilde u$ is an integer function vanishing off $R=\{1,\dots,2p+l\}\times\{1,\dots,2p+l'\}$. Call $i$ inserted if $p<i\le p+l$, and $j$ inserted if $p<j\le p+l'$. Two facts follow from~\eqref{eq:sym}. First, if $i$ is not inserted, then $u(\pi_l(i\pm1),y)=u(\pi_l(i)\pm1,y)$ for all $y$: either $\pi_l(i\pm1)=\pi_l(i)\pm1$, or $i=p$, $l\ge1$ and $\pi_l(p+1)=p$, and then $u(p,y)=u(L-p,y)=u(p+1,y)$. Second, if $i$ is inserted, then $\pi_l(i)=p$ and $\pi_l(i\pm1)\in\{p,p+1\}$, so $u(\pi_l(i\pm1),y)=u(p,y)$ for all $y$. The same holds in the second coordinate with $l'$. Let $(i,j)\in R$, $x=\pi_l(i)$ and $y=\pi_{l'}(j)$, so $1\le x,y\le2p$.
+\begin{itemize}
+\item If neither $i$ nor $j$ is inserted, the first fact in both coordinates gives $\Delta\tilde u(i,j)=\Delta u(x,y)=e(x,y)$.
+\item If $i$ is inserted and $j$ is not, the horizontal terms vanish by the second fact, and by the first fact $\Delta\tilde u(i,j)=u(p,y-1)+u(p,y+1)-2u(p,y)$. By~\eqref{eq:sym}, $u(p,y')=u(y',p)$ for all $y'$, so this is $b_y=e(y,p)-A_y$ (Corollary~\ref{cor:AM} with $c=p$). Since $A_{L-x'}=A_{x'}$ by~\eqref{eq:sym}, the hypothesis gives $A_y=1$, and $e(y,p)=e(p,y)$ by Lemma~\ref{lem:potential}. So $\Delta\tilde u(i,j)=e(p,y)-1$.
+\item If $j$ is inserted and $i$ is not, in the same way $\Delta\tilde u(i,j)=b_x=e(x,p)-1$.
+\item If both are inserted, the site and its four neighbours have $\tilde u\in\{u(p,p),u(p+1,p),u(p,p+1),u(p+1,p+1)\}$, and these four values are equal by~\eqref{eq:sym}; so $\Delta\tilde u(i,j)=0$.
+\end{itemize}
+This is the configuration of~\cite[Conjecture~4.1]{DM03} as read at the beginning of this section: the quadrants of $e_{2p}$, the height of the adjacent old seam site minus one on the inserted rows and columns, and $0$ on the central $l\times l'$ block. Being the Laplacian of an integer function vanishing off $R$, it is equivalent to $0$, that is, to the identity of $R$. The script \texttt{code/rectangles.py} checks the four cases for $1\le p\le15$ with all $A_x=1$ and $0\le l,l'\le3$ (output in \texttt{data/rectangles.txt}).
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Normal differences and arm heights.} For $c\le100$, $A_x\in\{0,1\}$ and $b_x\in\{1,2\}$ (Remark~\ref{rem:num}). Is $A_x\le1$, equivalently $d(x,c)-d(x,c-1)\ge1$, for all $c$ and $x$? Do the arms ever contain a height $0$? The proof stops at Lemma~\ref{lem:mono}(d): the comparison of $d$ with its vertical translate is forced to be an equality on the seam row $y=c$ by the reflection symmetry, so it yields only the weak inequality $d(x,c-1)\le d(x,c)$, that is, $A_x\le2$; and Lemma~\ref{lem:projection} yields $b_x\ge0$ only through the one-point sets $J=\{x\}$.
+\item \emph{Which seeds fail.} For which $c$ is some $A_x\ne1$, that is (Proposition~\ref{prop:dm}), for which $p$ does the rule of Dartois and Magnien with $l=l'=1$ fail? For $2c\le200$ this happens for $25$ sides, always with $A_x=0$ on an initial segment at the outer end and $A_x=1$ elsewhere (Remark~\ref{rem:num}); if Problem~1 has a positive answer, the condition is that some $A_x=0$. Is the set infinite, and does it have a density? Theorem~\ref{thm:main} identifies the arm word through $A_x$ but gives no information on the fine structure of $u_{2c}$ next to the seam that decides $A_x$.
+\item \emph{Other widths.} For the failing sides, is the Dartois--Magnien configuration with general $(l,l')\ne(0,0)$ also inequivalent to the identity? When all $A_x=1$, the conjecture holds for that $p$ and all widths (Remark~\ref{rem:widths}). For a failing seed and $(l,l')\ne(1,1)$ the argument of Proposition~\ref{prop:dm} does not apply directly: when $l,l'\ge2$ the configuration is not recurrent, since the central block contains adjacent zeros, as Dartois and Magnien note, so (F1) cannot be used, and in the remaining cases recurrence would have to be established separately. A class invariant such as the one modulo $41$ avoids recurrence but has to be found for each $(l,l')$.
+\item \emph{Rectangles and the all-ones class.} Lemma~\ref{lem:mono} and Corollary~\ref{cor:AM} use only the reflection $y\mapsto L-y$ and hold for $n\times2c$ rectangles, and so does Lemma~\ref{lem:projection} for sets $J$ on whose columns all $M_x$ are positive; the transposition symmetry enters only in Lemma~\ref{lem:Mpos}, to show that all column maxima $M_x$ are positive. For which even $n,m$ does duplicating the central row and column of the potential of the $n\times m$ identity give the $(n+1)\times(m+1)$ identity? It does not always: it fails for $2\times m$ ($m$ even, $4\le m\le40$), $4\times8$ and $6\times10$, and holds for instance for $4\times6$, $6\times8$, $10\times14$ and $20\times26$. Among the even $2\le n\le m\le40$ it holds for $71$ pairs and fails for $139$, and in each failing case the Laplacian of the duplicated potential is stable but not recurrent, so what fails is the recurrence step of Section~\ref{sec:proof}, not stability (\texttt{code/rectangles.py}, output in \texttt{data/rectangles.txt}). Dartois and Magnien's Conjecture~4.2 is the analogue of Conjecture~4.1 for the recurrent configuration $\bar1$ on $\Lam_{2p}$ equivalent to the all-ones configuration~\cite[Conjecture~4.2]{DM03}. Let $v$ be the integer function vanishing off $\Lam_{2p}$ with $\Delta v=\bar1-1$ on $\Lam_{2p}$; it has the symmetries of the square by the argument of Lemma~\ref{lem:potential}. The computation in Remark~\ref{rem:widths}, applied to $v$ (the central block then gets height $1$, as in~\cite[Conjecture~4.2]{DM03}), shows that Conjecture~4.2 holds for $p$ and all $l,l'$ whenever all normal differences $v(x,p-1)-v(x,p)$, $1\le x\le p$, equal one. By computer, they all equal one for every side $2p\le40$ (\texttt{data/rectangles.txt}), so Conjecture~4.2 of~\cite{DM03} holds for these $p$ and all $l,l'$. Are these normal differences equal to one for every $p$? The inequalities of Section~\ref{sec:even} do not provide such equalities.
+\item \emph{Size of the central square.} By Corollary~\ref{cor:odd}, the odd identity has the cross pattern on a square of half-width at least $\rho_m-1$, and numerically, for all $m\le100$ except $m\in\{1,3\}$, the half-width equals Kaiser's $r_m-1$, with $(r_m-1)/m=0.42$ at $m=100$ (Remark~\ref{rem:sq}); Dhar, Ruelle, Sen and Verma estimated the side of the central square as $4L/5$ on the $2L\times2L$ square~\cite[Section~7]{DRSV95} (consistent with $2(r_{100}-1)/100=0.84$). Does $r_m/m$ converge, and to what? Theorem~\ref{thm:main} transfers any answer for even sides to odd sides but produces none: Kaiser's lower bound comes from a compactness argument and a continuum obstruction that give $\liminf r_m/m>0$ without an explicit constant~\cite[Section~6]{Kai26}. More generally, by Corollary~\ref{cor:freq} the convergence of local height frequencies of the square identities (the analogue for identities of the refinement asked for in~\cite[Section~9, item~(3)]{LP17}, where the scaling limit of identities is also listed as a problem) reduces to even sides. Pegden and Smart remark that the ansatz of Sportiello~\cite{Spo15} can be used to obtain the continuum limit of the identity on the square~\cite[Section~1]{PS20}; such a limit concerns averaged heights and does not by itself decide the frequencies, nor the exact equalities that define $r_m$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:num}, \ref{rem:sq} and~\ref{rem:dm}, which verify Theorem~\ref{thm:main} for $c\le100$, compute the central squares and produce the certificates for Proposition~\ref{prop:dm}, are in the directory \texttt{code/} accompanying this paper, and their outputs are in the directory \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, the corollaries and Proposition~\ref{prop:dm} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs of the remarks. No proof assistant was used. The regularity proved in Theorem~\ref{thm:main} was observed by Dhar, Ruelle, Sen and Verma~\cite{DRSV95}, who credit Jean-Louis Ruelle; Conjecture~4.1 is due to Dartois and Magnien~\cite{DM03}; the even-side theorem and the comparison principle used here are due to Kaiser~\cite{Kai26}, and the burning criterion to Dhar~\cite{Dha90} and Majumdar and Dhar~\cite{MD92}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{CPS08}
+S.~Caracciolo, G.~Paoletti and A.~Sportiello,
+\emph{Explicit characterization of the identity configuration in an Abelian sandpile model},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{41} (2008), no.~49, 495003. \url{https://doi.org/10.1088/1751-8113/41/49/495003}; arXiv:0809.3416.
+
+\bibitem{DM03}
+A.~Dartois and C.~Magnien,
+\emph{Results and conjectures on the sandpile identity on a lattice},
+in: Discrete Models for Complex Systems (DMCS'03), Discrete Math.\ Theor.\ Comput.\ Sci.\ Proc.\ \textbf{AB} (2003), 89--102. \url{https://doi.org/10.46298/dmtcs.2308}
+
+\bibitem{Dha90}
+D.~Dhar,
+\emph{Self-organized critical state of sandpile automaton models},
+Phys.\ Rev.\ Lett.\ \textbf{64} (1990), 1613--1616. \url{https://doi.org/10.1103/PhysRevLett.64.1613}
+
+\bibitem{DRSV95}
+D.~Dhar, P.~Ruelle, S.~Sen and D.-N.~Verma,
+\emph{Algebraic aspects of Abelian sandpile models},
+J.\ Phys.\ A: Math.\ Gen.\ \textbf{28} (1995), 805--831. \url{https://doi.org/10.1088/0305-4470/28/4/009}; arXiv:cond-mat/9408022.
+
+\bibitem{HLMPPW08}
+A.~E.~Holroyd, L.~Levine, K.~M\'esz\'aros, Y.~Peres, J.~Propp and D.~B.~Wilson,
+\emph{Chip-firing and rotor-routing on directed graphs},
+in: In and Out of Equilibrium~2, Progr.\ Probab.\ \textbf{60}, Birkh\"auser, Basel, 2008, 331--364. \url{https://doi.org/10.1007/978-3-7643-8786-0_17}; arXiv:0801.3306.
+
+\bibitem{Jar18}
+A.~A.~J\'arai,
+\emph{Sandpile models},
+Probab.\ Surv.\ \textbf{15} (2018), 243--306. \url{https://doi.org/10.1214/14-PS228}; arXiv:1401.0354.
+
+\bibitem{Kai26}
+R.~Kaiser,
+\emph{On the central square of constant height of the identity sandpile in square boxes with wired boundary conditions},
+preprint, arXiv:2612.11003v1, 7 December 2026 (cited version).
+
+\bibitem{LBR02}
+Y.~Le Borgne and D.~Rossin,
+\emph{On the identity of the sandpile group},
+Discrete Math.\ \textbf{256} (2002), no.~3, 775--790. \url{https://doi.org/10.1016/S0012-365X(02)00347-3}
+
+\bibitem{LP17}
+L.~Levine and Y.~Peres,
+\emph{Laplacian growth, sandpiles, and scaling limits},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{54} (2017), no.~3, 355--382. \url{https://doi.org/10.1090/bull/1573}; arXiv:1611.00411.
+
+\bibitem{MD92}
+S.~N.~Majumdar and D.~Dhar,
+\emph{Equivalence between the Abelian sandpile model and the $q\to0$ limit of the Potts model},
+Physica A \textbf{185} (1992), 129--145. \url{https://doi.org/10.1016/0378-4371(92)90447-X}
+
+\bibitem{Mel22}
+A.~Melchionna,
+\emph{The sandpile identity element on an ellipse},
+Discrete Contin.\ Dyn.\ Syst.\ \textbf{42} (2022), no.~8, 3709--3732. \url{https://doi.org/10.3934/dcds.2022029}; arXiv:2007.05792.
+
+\bibitem{MN99}
+C.~Moore and M.~Nilsson,
+\emph{The computational complexity of sandpiles},
+J.\ Stat.\ Phys.\ \textbf{96} (1999), 205--224. \url{https://doi.org/10.1023/A:1004524500416}; arXiv:cond-mat/9808183.
+
+\bibitem{PS20}
+W.~Pegden and C.~K.~Smart,
+\emph{Stability of patterns in the Abelian sandpile},
+Ann.\ Henri Poincar\'e \textbf{21} (2020), no.~4, 1383--1399. \url{https://doi.org/10.1007/s00023-020-00898-1}; arXiv:1708.09432.
+
+\bibitem{Spo15}
+A.~Sportiello,
+\emph{The limit shape of the Abelian sandpile identity},
+talk at the workshop \emph{Limit Shapes}, ICERM, Providence, April 2015.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, concept doi:10.5281/zenodo.24150837 (version doi:10.5281/zenodo.24156239).
+
+\end{thebibliography}
+
+\end{document}

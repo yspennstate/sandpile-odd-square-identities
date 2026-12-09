@@ -1,0 +1,41 @@
+# Part 1: duplication of the central row and column of the potential, even n x m -> (n+1) x (m+1)
+holds (71 pairs): 2x2 4x4 4x6 6x6 6x8 8x8 8x10 10x10 10x12 10x14 12x12 12x14 12x16 14x14 14x16 14x18 16x16 16x18 16x20 16x22 18x18 18x20 18x22 18x24 20x20 20x22 20x24 20x26 22x22 22x24 22x26 22x28 22x30 24x24 24x26 24x28 24x30 24x32 26x26 26x28 26x30 26x32 26x34 26x36 28x28 28x30 28x32 28x34 28x36 28x38 30x30 30x32 30x34 30x36 30x38 30x40 32x32 32x34 32x36 32x38 32x40 34x34 34x36 34x38 34x40 36x36 36x38 36x40 38x38 38x40 40x40
+fails (139 pairs): 2x4 2x6 2x8 2x10 2x12 2x14 2x16 2x18 2x20 2x22 2x24 2x26 2x28 2x30 2x32 2x34 2x36 2x38 2x40 4x8 4x10 4x12 4x14 4x16 4x18 4x20 4x22 4x24 4x26 4x28 4x30 4x32 4x34 4x36 4x38 4x40 6x10 6x12 6x14 6x16 6x18 6x20 6x22 6x24 6x26 6x28 6x30 6x32 6x34 6x36 6x38 6x40 8x12 8x14 8x16 8x18 8x20 8x22 8x24 8x26 8x28 8x30 8x32 8x34 8x36 8x38 8x40 10x16 10x18 10x20 10x22 10x24 10x26 10x28 10x30 10x32 10x34 10x36 10x38 10x40 12x18 12x20 12x22 12x24 12x26 12x28 12x30 12x32 12x34 12x36 12x38 12x40 14x20 14x22 14x24 14x26 14x28 14x30 14x32 14x34 14x36 14x38 14x40 16x24 16x26 16x28 16x30 16x32 16x34 16x36 16x38 16x40 18x26 18x28 18x30 18x32 18x34 18x36 18x38 18x40 20x28 20x30 20x32 20x34 20x36 20x38 20x40 22x32 22x34 22x36 22x38 22x40 24x34 24x36 24x38 24x40 26x38 26x40 28x40
+failing pairs whose duplicated potential has a stable Laplacian: 139; of these, recurrent: 0
+# Part 2: all-ones class 1bar on the 2p-square; v with Delta v = 1bar - 1
+side  2  A^v(outer->inner)=1  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_3: True
+side  4  A^v(outer->inner)=11  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_5: True
+side  6  A^v(outer->inner)=111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_7: True
+side  8  A^v(outer->inner)=1111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_9: True
+side 10  A^v(outer->inner)=11111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_11: True
+side 12  A^v(outer->inner)=111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_13: True
+side 14  A^v(outer->inner)=1111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_15: True
+side 16  A^v(outer->inner)=11111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_17: True
+side 18  A^v(outer->inner)=111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_19: True
+side 20  A^v(outer->inner)=1111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_21: True
+side 22  A^v(outer->inner)=11111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_23: True
+side 24  A^v(outer->inner)=111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_25: True
+side 26  A^v(outer->inner)=1111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_27: True
+side 28  A^v(outer->inner)=11111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_29: True
+side 30  A^v(outer->inner)=111111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_31: True
+side 32  A^v(outer->inner)=1111111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_33: True
+side 34  A^v(outer->inner)=11111111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_35: True
+side 36  A^v(outer->inner)=111111111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_37: True
+side 38  A^v(outer->inner)=1111111111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_39: True
+side 40  A^v(outer->inner)=11111111111111111111  v duplicated: True  DM 4.2 rule (l=l'=1) gives 1bar_41: True
+# Part 3: Remark 7.2, seeds with all A_x = 1, widths 0 <= l, l' <= 3
+p= 1  A=1  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 2  A=11  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 3  A=111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 4  A=1111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 5  A=11111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 6  A=111111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 7  A=1111111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 8  A=11111111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p= 9  A=001111111  (skipped: some A_x != 1)
+p=10  A=1111111111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p=11  A=11111111111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p=12  A=000111111111  (skipped: some A_x != 1)
+p=13  A=1111111111111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
+p=14  A=00011111111111  (skipped: some A_x != 1)
+p=15  A=111111111111111  Laplacian of duplicated potential = DM configuration for all l,l' <= 3: True
